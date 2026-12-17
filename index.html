@@ -6,57 +6,42 @@
   <title>The Eighth Day — Music</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root { --bg: #0a0a0f; --accent: #c9a84c; }
-    body { background: var(--bg); color: #e8e6e3; font-family: system-ui, sans-serif; }
-    .card { background: #12121a; border: 1px solid #2a2a35; }
+    :root { --bg: #0a0a0f; --card: #12121a; --accent: #c9a84c; }
+    body { background: var(--bg); color: #f0eee9; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: var(--card); border: 1px solid #252530; }
+    audio { filter: invert(0.9) hue-rotate(180deg); }
   </style>
 </head>
 <body class="min-h-screen">
-  <header class="border-b border-gray-800 py-6 px-4">
-    <div class="max-w-4xl mx-auto flex justify-between items-center">
-      <h1 class="text-2xl font-bold" style="color: var(--accent)">The Eighth Day</h1>
-      <a href="https://bible.allset.au" class="text-sm text-gray-400 hover:text-white">Bible site →</a>
+  <header class="border-b border-white/10 py-5 px-6">
+    <div class="max-w-3xl mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-semibold tracking-tight" style="color: var(--accent)">The Eighth Day</h1>
+      <a href="https://bible.allset.au" class="text-sm text-gray-400 hover:text-white transition">Bible site →</a>
     </div>
   </header>
-
-  <main class="max-w-4xl mx-auto px-4 py-12">
-    <section class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4">New Creation Music</h2>
-      <p class="text-gray-400 max-w-xl mx-auto">Music for the Eighth Day reality — from slavery to sonship, the one new man in Christ.</p>
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <section class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">New Creation Music</h2>
+      <p class="text-lg text-gray-400 max-w-md mx-auto leading-relaxed">Music for the Eighth Day reality — from slavery to sonship, the one new man in Christ.</p>
     </section>
-
-    <div class="grid gap-6 md:grid-cols-2">
-      <div class="card rounded-xl p-6">
-        <h3 class="text-lg font-semibold mb-2">All Prophecy Happened in AD 70</h3>
-        <audio controls class="w-full mt-3">
-          <source src="#" type="audio/mp4">
-          Your browser does not support the audio element.
-        </audio>
-        <p class="text-xs text-gray-500 mt-2">Preview — full track coming</p>
+    <div class="space-y-5">
+      <div class="card rounded-2xl p-6">
+        <h3 class="text-lg font-medium mb-1">All Prophecy Happened in AD 70</h3>
+        <p class="text-sm text-gray-500 mb-4">Preview</p>
+        <audio controls class="w-full"></audio>
       </div>
-
-      <div class="card rounded-xl p-6">
-        <h3 class="text-lg font-semibold mb-2">The Parousia</h3>
-        <audio controls class="w-full mt-3">
-          <source src="#" type="audio/mp4">
-          Your browser does not support the audio element.
-        </audio>
-        <p class="text-xs text-gray-500 mt-2">Preview — full track coming</p>
+      <div class="card rounded-2xl p-6">
+        <h3 class="text-lg font-medium mb-1">The Parousia</h3>
+        <p class="text-sm text-gray-500 mb-4">Preview</p>
+        <audio controls class="w-full"></audio>
       </div>
     </div>
-
-    <section class="mt-16 text-center">
-      <h3 class="text-xl font-semibold mb-4" style="color: var(--accent)">Support the work</h3>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="https://ko-fi.com/fpbible" target="_blank" class="bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg">Support on Ko-fi</a>
-        <a href="#" class="bg-amber-700 hover:bg-amber-600 px-6 py-3 rounded-lg">Stripe / Membership</a>
-      </div>
-      <p class="text-xs text-gray-500 mt-6">All music is AI-generated. Direct support goes straight to the project.</p>
+    <section class="mt-20 text-center">
+      <h3 class="text-lg font-medium mb-3" style="color: var(--accent)">Support the work</h3>
+      <p class="text-sm text-gray-500 mb-6">All music is AI-generated. Direct support goes straight to the project.</p>
+      <a href="https://ko-fi.com/fpbible" target="_blank" class="inline-block bg-white/5 hover:bg-white/10 border border-white/10 px-8 py-3 rounded-full text-sm font-medium transition">Support on Ko-fi</a>
     </section>
   </main>
-
-  <footer class="border-t border-gray-800 py-6 text-center text-sm text-gray-500">
-    Eighth Day Reality · music.allset.au
-  </footer>
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-gray-600">Eighth Day Reality · music.allset.au</footer>
 </body>
 </html>
