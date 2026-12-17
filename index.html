@@ -9,39 +9,89 @@
     :root { --bg: #0a0a0f; --card: #12121a; --accent: #c9a84c; }
     body { background: var(--bg); color: #f0eee9; font-family: system-ui, -apple-system, sans-serif; }
     .card { background: var(--card); border: 1px solid #252530; }
-    audio { filter: invert(0.9) hue-rotate(180deg); }
+    audio { filter: invert(0.92) hue-rotate(180deg); width: 100%; }
+    .track-btn { transition: color 0.15s; }
+    .track-btn:hover, .track-btn.active { color: var(--accent); }
   </style>
 </head>
 <body class="min-h-screen">
   <header class="border-b border-white/10 py-5 px-6">
     <div class="max-w-3xl mx-auto flex justify-between items-center">
       <h1 class="text-xl font-semibold tracking-tight" style="color: var(--accent)">The Eighth Day</h1>
-      <a href="https://bible.allset.au" class="text-sm text-gray-400 hover:text-white transition">Bible site →</a>
+      <a href="https://bible.allset.au" class="text-sm text-gray-400 hover:text-white">Bible site →</a>
     </div>
   </header>
+
   <main class="max-w-3xl mx-auto px-6 py-16">
-    <section class="text-center mb-16">
+    <section class="text-center mb-12">
       <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">New Creation Music</h2>
-      <p class="text-lg text-gray-400 max-w-md mx-auto leading-relaxed">Music for the Eighth Day reality — from slavery to sonship, the one new man in Christ.</p>
+      <p class="text-lg text-gray-400 max-w-md mx-auto">Music for the Eighth Day reality — from slavery to sonship, the one new man in Christ.</p>
     </section>
-    <div class="space-y-5">
-      <div class="card rounded-2xl p-6">
-        <h3 class="text-lg font-medium mb-1">All Prophecy Happened in AD 70</h3>
-        <p class="text-sm text-gray-500 mb-4">Preview</p>
-        <audio controls class="w-full"></audio>
+
+    <div class="card rounded-2xl p-6 mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <audio id="player" controls controlsList="nodownload" class="flex-1"></audio>
+        <button id="playAll" class="ml-4 text-sm px-4 py-2 rounded-full border border-white/10 hover:bg-white/5">Play all</button>
       </div>
-      <div class="card rounded-2xl p-6">
-        <h3 class="text-lg font-medium mb-1">The Parousia</h3>
-        <p class="text-sm text-gray-500 mb-4">Preview</p>
-        <audio controls class="w-full"></audio>
-      </div>
+      <ul id="playlist" class="mt-5 space-y-2 text-sm">
+        <li><button class="track-btn text-left w-full" data-src="Dead in the Dust.mp3">Dead in the Dust</button></li>
+        <li><button class="track-btn text-left w-full" data-src="In Christ.mp3">In Christ</button></li>
+        <li><button class="track-btn text-left w-full" data-src="Spirit and Truth.mp3">Spirit and Truth</button></li>
+        <li><button class="track-btn text-left w-full" data-src="Cosmic Courtroom.mp3">Cosmic Courtroom</button></li>
+        <li><button class="track-btn text-left w-full" data-src="I AM RISEN.mp3">I AM RISEN</button></li>
+      </ul>
     </div>
-    <section class="mt-20 text-center">
+
+    <section class="mt-16 text-center">
       <h3 class="text-lg font-medium mb-3" style="color: var(--accent)">Support the work</h3>
       <p class="text-sm text-gray-500 mb-6">All music is AI-generated. Direct support goes straight to the project.</p>
-      <a href="https://ko-fi.com/fpbible" target="_blank" class="inline-block bg-white/5 hover:bg-white/10 border border-white/10 px-8 py-3 rounded-full text-sm font-medium transition">Support on Ko-fi</a>
+      <a href="https://ko-fi.com/fpbible" target="_blank" class="inline-block bg-white/5 hover:bg-white/10 border border-white/10 px-8 py-3 rounded-full text-sm font-medium">Support on Ko-fi</a>
     </section>
   </main>
-  <footer class="border-t border-white/10 py-8 text-center text-xs text-gray-600">Eighth Day Reality · music.allset.au</footer>
+
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-gray-600">
+    Eighth Day Reality · music.allset.au
+  </footer>
+
+  <script>
+    const player = document.getElementById('player');
+    const buttons = Array.from(document.querySelectorAll('#playlist button'));
+    const playAllBtn = document.getElementById('playAll');
+    let currentIndex = 0;
+    let playAllMode = false;
+
+    function playTrack(index) {
+      if (index < 0 || index >= buttons.length) return;
+      currentIndex = index;
+      buttons.forEach(b => b.classList.remove('active'));
+      buttons[index].classList.add('active');
+      player.src = buttons[index].dataset.src;
+      player.play();
+    }
+
+    buttons.forEach((btn, i) => {
+      btn.onclick = () => {
+        playAllMode = false;
+        playTrack(i);
+      };
+    });
+
+    playAllBtn.onclick = () => {
+      playAllMode = true;
+      playTrack(0);
+    };
+
+    player.addEventListener('ended', () => {
+      if (playAllMode && currentIndex < buttons.length - 1) {
+        playTrack(currentIndex + 1);
+      }
+    });
+
+    // Load first track
+    if (buttons[0]) {
+      buttons[0].classList.add('active');
+      player.src = buttons[0].dataset.src;
+    }
+  </script>
 </body>
 </html>
