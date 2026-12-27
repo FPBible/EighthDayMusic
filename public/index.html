@@ -29,9 +29,11 @@
     </section>
 
     <div class="card rounded-2xl p-6 mb-8">
-      <div class="flex items-center gap-2 mb-4">
-        <audio id="player" controls controlsList="nodownload" class="flex-1"></audio>
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <audio id="player" controls controlsList="nodownload" class="flex-1 min-w-[200px]"></audio>
         <button id="prevTrack" class="text-sm px-3 py-2 rounded-full border border-white/10 hover:bg-white/5" title="Previous">◀</button>
+        <button id="pauseBtn" class="text-sm px-3 py-2 rounded-full border border-white/10 hover:bg-white/5" title="Pause">⏸</button>
+        <button id="stopBtn" class="text-sm px-3 py-2 rounded-full border border-white/10 hover:bg-white/5" title="Stop">⏹</button>
         <button id="nextTrack" class="text-sm px-3 py-2 rounded-full border border-white/10 hover:bg-white/5" title="Next">▶</button>
         <button id="playAll" class="text-sm px-4 py-2 rounded-full border border-white/10 hover:bg-white/5">Play all</button>
       </div>
@@ -84,6 +86,8 @@
     const playAllBtn = document.getElementById('playAll');
     const prevBtn = document.getElementById('prevTrack');
     const nextBtn = document.getElementById('nextTrack');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const stopBtn = document.getElementById('stopBtn');
     let currentIndex = 0;
     let playAllMode = false;
 
@@ -136,6 +140,20 @@
 
     nextBtn.onclick = () => {
       if (currentIndex < buttons.length - 1) playTrack(currentIndex + 1);
+    };
+
+    pauseBtn.onclick = () => {
+      if (player.paused) {
+        player.play();
+      } else {
+        player.pause();
+      }
+    };
+
+    stopBtn.onclick = () => {
+      player.pause();
+      player.currentTime = 0;
+      playAllMode = false;
     };
 
     player.addEventListener('ended', () => {
