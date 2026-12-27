@@ -29,9 +29,11 @@
     </section>
 
     <div class="card rounded-2xl p-6 mb-8">
-      <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2 mb-4">
         <audio id="player" controls controlsList="nodownload" class="flex-1"></audio>
-        <button id="playAll" class="ml-4 text-sm px-4 py-2 rounded-full border border-white/10 hover:bg-white/5">Play all</button>
+        <button id="prevTrack" class="text-sm px-3 py-2 rounded-full border border-white/10 hover:bg-white/5" title="Previous">◀</button>
+        <button id="nextTrack" class="text-sm px-3 py-2 rounded-full border border-white/10 hover:bg-white/5" title="Next">▶</button>
+        <button id="playAll" class="text-sm px-4 py-2 rounded-full border border-white/10 hover:bg-white/5">Play all</button>
       </div>
       <ul id="playlist" class="mt-5 space-y-2 text-sm">
         <li><button class="track-btn text-left w-full" data-src="Dead in the Dust.mp3">Dead in the Dust</button></li>
@@ -80,6 +82,8 @@
     const player = document.getElementById('player');
     const buttons = Array.from(document.querySelectorAll('#playlist button'));
     const playAllBtn = document.getElementById('playAll');
+    const prevBtn = document.getElementById('prevTrack');
+    const nextBtn = document.getElementById('nextTrack');
     let currentIndex = 0;
     let playAllMode = false;
 
@@ -124,6 +128,14 @@
     playAllBtn.onclick = () => {
       playAllMode = true;
       playTrack(0);
+    };
+
+    prevBtn.onclick = () => {
+      if (currentIndex > 0) playTrack(currentIndex - 1);
+    };
+
+    nextBtn.onclick = () => {
+      if (currentIndex < buttons.length - 1) playTrack(currentIndex + 1);
     };
 
     player.addEventListener('ended', () => {
