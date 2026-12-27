@@ -83,12 +83,34 @@
     let currentIndex = 0;
     let playAllMode = false;
 
+    function updateMediaSession(title) {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: title,
+          artist: 'Eighth Day Reality',
+          album: 'New Creation Music'
+        });
+
+        navigator.mediaSession.setActionHandler('play', () => player.play());
+        navigator.mediaSession.setActionHandler('pause', () => player.pause());
+        navigator.mediaSession.setActionHandler('previoustrack', () => {
+          if (currentIndex > 0) playTrack(currentIndex - 1);
+        });
+        navigator.mediaSession.setActionHandler('nexttrack', () => {
+          if (currentIndex < buttons.length - 1) playTrack(currentIndex + 1);
+        });
+      }
+    }
+
     function playTrack(index) {
       if (index < 0 || index >= buttons.length) return;
       currentIndex = index;
       buttons.forEach(b => b.classList.remove('active'));
       buttons[index].classList.add('active');
-      player.src = buttons[index].dataset.src;
+      const src = buttons[index].dataset.src;
+      const title = buttons[index].textContent.trim();
+      player.src = src;
+      updateMediaSession(title);
       player.play();
     }
 
@@ -110,9 +132,22 @@
       }
     });
 
+    player.addEventListener('play', () => {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'playing';
+      }
+    });
+
+    player.addEventListener('pause', () => {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'paused';
+      }
+    });
+
     if (buttons[0]) {
       buttons[0].classList.add('active');
       player.src = buttons[0].dataset.src;
+      updateMediaSession(buttons[0].textContent.trim());
     }
   </script>
 
