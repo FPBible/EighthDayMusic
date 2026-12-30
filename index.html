@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Eighth Day — Music</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --bg: #0a0a0f; --card: #12121a; --accent: #c9a84c; }
+    body { background: var(--bg); color: #f0eee9; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: var(--card); border: 1px solid #252530; }
+    audio { filter: invert(0.92) hue-rotate(180deg); width: 100%; }
+    .track-btn { transition: color 0.15s; }
+    .track-btn:hover, .track-btn.active { color: var(--accent); }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="border-b border-white/10 py-5 px-6">
+    <div class="max-w-3xl mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-semibold tracking-tight" style="color: var(--accent)">The Eighth Day</h1>
+      <a href="https://bible.allset.au" class="text-sm text-gray-400 hover:text-white">Bible site →</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <section class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">New Creation Music</h2>
+      <p class="text-lg text-gray-400 max-w-md mx-auto">Music for the Eighth Day reality — from slavery to sonship, the one new man in Christ.</p>
+    </section>
+
+    <div class="card rounded-2xl p-6 mb-8">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <audio id="player" controls controlslist="nodownload" class="flex-1 min-w-[200px]" src="Dead in the Dust.mp3"></audio>
+        <button id="prevTrack" class="text-sm px-3 py-2 rounded-full border border-white/10 hover:bg-white/5" title="Previous">◀</button>
+        <button id="pauseBtn" class="text-sm px-3 py-2 rounded-full border border-white/10 hover:bg-white/5" title="Pause">⏸</button>
+        <button id="stopBtn" class="text-sm px-3 py-2 rounded-full border border-white/10 hover:bg-white/5" title="Stop">⏹</button>
+        <button id="nextTrack" class="text-sm px-3 py-2 rounded-full border border-white/10 hover:bg-white/5" title="Next">▶</button>
+        <button id="playAll" class="text-sm px-4 py-2 rounded-full border border-white/10 hover:bg-white/5">Play all</button>
+      </div>
+      <ul id="playlist" class="mt-5 space-y-2 text-sm">
+        <li><button class="track-btn text-left w-full active" data-src="Dead in the Dust.mp3">Dead in the Dust</button></li>
+        <li><button class="track-btn text-left w-full" data-src="In Christ.mp3">In Christ</button></li>
+        <li><button class="track-btn text-left w-full" data-src="Spirit and Truth.mp3">Spirit and Truth</button></li>
+        <li><button class="track-btn text-left w-full" data-src="Cosmic Courtroom.mp3">Cosmic Courtroom</button></li>
+        <li><button class="track-btn text-left w-full" data-src="I AM RISEN.mp3">I AM RISEN</button></li>
+        <li><button class="track-btn text-left w-full" data-src="Behold the Presence.mp3">Behold the Presence</button></li>
+        <li><button class="track-btn text-left w-full" data-src="He Reigns Forevermore.mp3">He Reigns Forevermore</button></li>
+        <li><button class="track-btn text-left w-full" data-src="Doxology of the New Creation.mp3">Doxology of the New Creation</button></li>
+        <li><button class="track-btn text-left w-full" data-src="Burn Through the Shadows.mp3">Burn Through the Shadows</button></li>
+        <li><button class="track-btn text-left w-full" data-src="In Christ, All Things.mp3">In Christ, All Things</button></li>
+        <li><button class="track-btn text-left w-full" data-src="He Came on the Clouds.mp3">He Came on the Clouds</button></li>
+        <li><button class="track-btn text-left w-full" data-src="AWAKE, O SLEEPER.mp3">AWAKE, O SLEEPER</button></li>
+        <li><button class="track-btn text-left w-full" data-src="ALREADY NOW.mp3">ALREADY NOW</button></li>
+        <li><button class="track-btn text-left w-full" data-src="ELILIM.mp3">ELILIM</button></li>
+      </ul>
+    </div>
+
+    <!-- Still Waters & New Creation offline pack -->
+    <div class="card rounded-2xl p-6 mb-8">
+      <h3 class="text-lg font-medium mb-3" style="color: var(--accent)">Still Waters & New Creation</h3>
+      <p class="text-sm text-gray-400 mb-4">Psalm-based presence tracks for the Eighth Day reality.</p>
+      <iframe
+        style="border-radius: 12px; width: 100%; height: 352px; border: 0;"
+        src="https://open.spotify.com/embed/album/5JyByhnXWSQFJq61wXjiBU?utm_source=generator"
+        allowfullscreen
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+      <p class="text-sm text-gray-400 mt-4 mb-3 text-center">Prefer offline? High-quality download pack (ZIP, ~319 MB).</p>
+      <div class="text-center">
+        <a href="https://ko-fi.com/s/f33d893049"
+           target="_blank"
+           class="inline-block bg-white/5 hover:bg-white/10 border border-white/10 px-8 py-3 rounded-full text-sm font-medium">
+          Download the offline pack
+        </a>
+      </div>
+      <p class="text-xs text-gray-500 mt-3 text-center">All music is AI-generated. Direct support goes straight to the project.</p>
+    </div>
+
+    <div class="card rounded-2xl p-6 mb-8">
+      <h3 class="text-lg font-medium mb-4" style="color: var(--accent)">Autotheosis (Remix)</h3>
+      <iframe src="https://suno.com/embed/6bb564f4-46b1-4083-89b5-eec9421fb22a" width="100%" height="240" frameborder="0" allow="autoplay; encrypted-media; fullscreen" loading="lazy" class="rounded-xl">
+      </iframe>
+      <p class="text-xs text-gray-500 mt-3 text-center"><a href="https://suno.com/s/mVwAJSNle7LWvzhZ" target="_blank" class="hover:text-white">Open on Suno</a></p>
+    </div>
+
+    <section class="mt-16 text-center">
+      <h3 class="text-lg font-medium mb-3" style="color: var(--accent)">Support the work</h3>
+      <p class="text-sm text-gray-500 mb-6">All music is AI-generated. Direct support goes straight to the project.</p>
+      <a href="https://ko-fi.com/fpbible" target="_blank" class="inline-block bg-white/5 hover:bg-white/10 border border-white/10 px-8 py-3 rounded-full text-sm font-medium">Support on Ko-fi</a>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-gray-600">
+    Eighth Day Reality · music.allset.au
+  </footer>
+
+  <script>
+    const player = document.getElementById('player');
+    const buttons = Array.from(document.querySelectorAll('#playlist button'));
+    const playAllBtn = document.getElementById('playAll');
+    const prevBtn = document.getElementById('prevTrack');
+    const nextBtn = document.getElementById('nextTrack');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    let currentIndex = 0;
+    let playAllMode = false;
+
+    function updateMediaSession(title) {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: title,
+          artist: 'Eighth Day Reality',
+          album: 'New Creation Music'
+        });
+
+        navigator.mediaSession.setActionHandler('play', () => player.play());
+        navigator.mediaSession.setActionHandler('pause', () => player.pause());
+        navigator.mediaSession.setActionHandler('previoustrack', () => {
+          if (currentIndex > 0) playTrack(currentIndex - 1);
+        });
+        navigator.mediaSession.setActionHandler('nexttrack', () => {
+          if (currentIndex < buttons.length - 1) playTrack(currentIndex + 1);
+        });
+      }
+    }
+
+    function playTrack(index) {
+      if (index < 0 || index >= buttons.length) return;
+      currentIndex = index;
+      buttons.forEach(b => b.classList.remove('active'));
+      buttons[index].classList.add('active');
+      const src = buttons[index].dataset.src;
+      const title = buttons[index].textContent.trim();
+      player.src = src;
+      updateMediaSession(title);
+      player.play();
+    }
+
+    buttons.forEach((btn, i) => {
+      btn.onclick = () => {
+        playAllMode = false;
+        playTrack(i);
+      };
+    });
+
+    playAllBtn.onclick = () => {
+      playAllMode = true;
+      playTrack(0);
+    };
+
+    prevBtn.onclick = () => {
+      if (currentIndex > 0) playTrack(currentIndex - 1);
+    };
+
+    nextBtn.onclick = () => {
+      if (currentIndex < buttons.length - 1) playTrack(currentIndex + 1);
+    };
+
+    pauseBtn.onclick = () => {
+      if (player.paused) {
+        player.play();
+      } else {
+        player.pause();
+      }
+    };
+
+    stopBtn.onclick = () => {
+      player.pause();
+      player.currentTime = 0;
+      playAllMode = false;
+    };
+
+    player.addEventListener('ended', () => {
+      if (playAllMode && currentIndex < buttons.length - 1) {
+        playTrack(currentIndex + 1);
+      }
+    });
+
+    player.addEventListener('play', () => {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'playing';
+      }
+    });
+
+    player.addEventListener('pause', () => {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'paused';
+      }
+    });
+
+    if (buttons[0]) {
+      buttons[0].classList.add('active');
+      player.src = buttons[0].dataset.src;
+      updateMediaSession(buttons[0].textContent.trim());
+    }
+  </script>
+</body>
+</html>
