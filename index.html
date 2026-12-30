@@ -12,6 +12,32 @@
     audio { filter: invert(0.92) hue-rotate(180deg); width: 100%; }
     .track-btn { transition: color 0.15s; }
     .track-btn:hover, .track-btn.active { color: var(--accent); }
+    .kofi-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0a0a0f;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(201, 168, 76, 0.35);
+    }
+    .kofi-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201, 168, 76, 0.5);
+    }
+    .album-cover {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 0 auto 1.25rem;
+      display: block;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
   </style>
 </head>
 <body class="min-h-screen">
@@ -56,32 +82,15 @@
     </div>
 
     <!-- Still Waters & New Creation offline pack -->
-    <div class="card rounded-2xl p-6 mb-8">
-      <h3 class="text-lg font-medium mb-3" style="color: var(--accent)">Still Waters & New Creation</h3>
-      <p class="text-sm text-gray-400 mb-4">Psalm-based presence tracks for the Eighth Day reality.</p>
-      <iframe
-        style="border-radius: 12px; width: 100%; height: 352px; border: 0;"
-        src="https://open.spotify.com/embed/album/5JyByhnXWSQFJq61wXjiBU?utm_source=generator"
-        allowfullscreen
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy">
-      </iframe>
-      <p class="text-sm text-gray-400 mt-4 mb-3 text-center">Prefer offline? High-quality download pack (ZIP, ~319 MB).</p>
-      <div class="text-center">
-        <a href="https://ko-fi.com/s/f33d893049"
-           target="_blank"
-           class="inline-block bg-white/5 hover:bg-white/10 border border-white/10 px-8 py-3 rounded-full text-sm font-medium">
-          Download the offline pack
-        </a>
-      </div>
-      <p class="text-xs text-gray-500 mt-3 text-center">All music is AI-generated. Direct support goes straight to the project.</p>
-    </div>
-
-    <div class="card rounded-2xl p-6 mb-8">
-      <h3 class="text-lg font-medium mb-4" style="color: var(--accent)">Autotheosis (Remix)</h3>
-      <iframe src="https://suno.com/embed/6bb564f4-46b1-4083-89b5-eec9421fb22a" width="100%" height="240" frameborder="0" allow="autoplay; encrypted-media; fullscreen" loading="lazy" class="rounded-xl">
-      </iframe>
-      <p class="text-xs text-gray-500 mt-3 text-center"><a href="https://suno.com/s/mVwAJSNle7LWvzhZ" target="_blank" class="hover:text-white">Open on Suno</a></p>
+    <div class="card rounded-2xl p-8 mb-8 text-center" style="border-color: var(--accent);">
+      <img src="public/still-waters-cover.jpg" alt="Still Waters & New Creation album cover" class="album-cover">
+      <h3 class="text-2xl font-semibold mb-2" style="color: var(--accent)">Still Waters & New Creation</h3>
+      <p class="text-gray-300 mb-1">Psalm-based presence tracks for the Eighth Day reality.</p>
+      <p class="text-sm text-gray-400 mb-6">High-quality offline pack (ZIP, ~319 MB) — keep the full set forever.</p>
+      <a href="https://ko-fi.com/s/f33d893049" target="_blank" class="kofi-btn">
+        Download the offline pack
+      </a>
+      <p class="text-xs text-gray-500 mt-4">All music is AI-generated. Direct support goes straight to the project.</p>
     </div>
 
     <section class="mt-16 text-center">
