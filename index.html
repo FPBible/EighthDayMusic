@@ -81,7 +81,7 @@
       </ul>
     </div>
 
-    <!-- Veil Taken Away - separate streaming-only track -->
+    <!-- Veil Taken Away - separate streaming-only tracks -->
     <div class="card rounded-2xl p-8 mb-8 text-center" style="border-color: var(--accent);">
       <img src="public/veil-cover.jpg" alt="Veil Taken Away" class="album-cover">
       <h3 class="text-2xl font-semibold mb-4" style="color: var(--accent)">Veil Taken Away</h3>
@@ -90,7 +90,10 @@
       <audio id="veilPlayer" controls controlslist="nodownload" class="w-full mb-5" src="public/Veil Taken Away.mp3" oncontextmenu="return false;"></audio>
 
       <p class="text-xs uppercase tracking-wider text-gray-400 mb-2">Extended Version</p>
-      <audio id="veilExtPlayer" controls controlslist="nodownload" class="w-full mb-4" src="public/Veil Taken Away Ext.mp3" oncontextmenu="return false;"></audio>
+      <audio id="veilExtPlayer" controls controlslist="nodownload" class="w-full mb-5" src="public/Veil Taken Away Ext.mp3" oncontextmenu="return false;"></audio>
+
+      <p class="text-xs uppercase tracking-wider text-gray-400 mb-2">My Cup Overflows</p>
+      <audio id="myCupOverflowsPlayer" controls controlslist="nodownload" class="w-full mb-4" src="public/My Cup Overflows.mp3" oncontextmenu="return false;"></audio>
 
       <p class="text-sm text-gray-400">Streaming preview only. Full tracks available for purchase.</p>
     </div>
@@ -131,7 +134,8 @@
     const player = document.getElementById('player');
     const veilPlayer = document.getElementById('veilPlayer');
     const veilExtPlayer = document.getElementById('veilExtPlayer');
-    const allPlayers = [player, veilPlayer, veilExtPlayer].filter(Boolean);
+    const myCupOverflowsPlayer = document.getElementById('myCupOverflowsPlayer');
+    const allPlayers = [player, veilPlayer, veilExtPlayer, myCupOverflowsPlayer].filter(Boolean);
     const buttons = Array.from(document.querySelectorAll('#playlist button'));
     const playAllBtn = document.getElementById('playAll');
     const prevBtn = document.getElementById('prevTrack');
