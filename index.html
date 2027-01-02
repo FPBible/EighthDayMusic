@@ -96,10 +96,22 @@
       <audio id="veilExtPlayer" controls controlslist="nodownload" class="w-full mb-5" src="public/Veil Taken Away Ext.mp3" oncontextmenu="return false;"></audio>
 
       <p class="text-xs uppercase tracking-wider text-gray-400 mb-2">My Cup Overflows</p>
-      <audio id="myCupOverflowsPlayer" controls controlslist="nodownload" class="w-full mb-6" src="public/My Cup Overflows.mp3" oncontextmenu="return false;"></audio>
+      <audio id="myCupOverflowsPlayer" controls controlslist="nodownload" class="w-full mb-5" src="public/My Cup Overflows.mp3" oncontextmenu="return false;"></audio>
+
+      <p class="text-xs uppercase tracking-wider text-gray-400 mb-2">Shattering of Idols</p>
+      <audio id="shatteringPlayer" controls controlslist="nodownload" class="w-full mb-5" src="public/Shattering of Idols.mp3" oncontextmenu="return false;"></audio>
+
+      <p class="text-xs uppercase tracking-wider text-gray-400 mb-2">Shattering of Idols — Long Extended</p>
+      <audio id="shatteringExtPlayer" controls controlslist="nodownload" class="w-full mb-5" src="public/Shattering of Idols — Long Extended.mp3" oncontextmenu="return false;"></audio>
+
+      <p class="text-xs uppercase tracking-wider text-gray-400 mb-2">Eighth Day Reality</p>
+      <audio id="eighthDayPlayer" controls controlslist="nodownload" class="w-full mb-5" src="public/Eighth Day Reality.mp3" oncontextmenu="return false;"></audio>
+
+      <p class="text-xs uppercase tracking-wider text-gray-400 mb-2">Parousia Now and Here</p>
+      <audio id="parousiaPlayer" controls controlslist="nodownload" class="w-full mb-6" src="public/Parousia Now and Here.mp3" oncontextmenu="return false;"></audio>
 
       <a href="https://ko-fi.com/s/b1134d90d7" target="_blank" rel="noopener noreferrer" class="kofi-btn">
-        Buy the 3-track pack
+        Buy the 7-track pack
       </a>
       <p class="text-sm text-gray-400 mt-4">Streaming previews only. Full tracks available on Ko-fi.</p>
     </div>
@@ -141,7 +153,20 @@
     const veilPlayer = document.getElementById('veilPlayer');
     const veilExtPlayer = document.getElementById('veilExtPlayer');
     const myCupOverflowsPlayer = document.getElementById('myCupOverflowsPlayer');
-    const allPlayers = [player, veilPlayer, veilExtPlayer, myCupOverflowsPlayer].filter(Boolean);
+    const shatteringPlayer = document.getElementById('shatteringPlayer');
+    const shatteringExtPlayer = document.getElementById('shatteringExtPlayer');
+    const eighthDayPlayer = document.getElementById('eighthDayPlayer');
+    const parousiaPlayer = document.getElementById('parousiaPlayer');
+    const allPlayers = [
+      player,
+      veilPlayer,
+      veilExtPlayer,
+      myCupOverflowsPlayer,
+      shatteringPlayer,
+      shatteringExtPlayer,
+      eighthDayPlayer,
+      parousiaPlayer
+    ].filter(Boolean);
     const buttons = Array.from(document.querySelectorAll('#playlist button'));
     const playAllBtn = document.getElementById('playAll');
     const prevBtn = document.getElementById('prevTrack');
